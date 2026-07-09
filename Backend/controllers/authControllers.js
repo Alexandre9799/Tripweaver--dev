@@ -4,7 +4,7 @@ const admin = require('../models/admin');
 const user = require('../models/user');
 
 // connexion login
-exports.login = async (req, res) => {
+const login = async (req, res) => {
     try {
         const { email, motDePasse } = req.body;
 
@@ -51,13 +51,75 @@ exports.login = async (req, res) => {
          }
        });
 
-
-
-
-
     } catch (error) {
          res.status(500).json({ message: "Erreur lors de la connexion", erreur: error.message });
       }
 
 };
 
+module.exports = { loginUser };
+
+
+
+// inscription d'user
+
+
+exports.user = async (req, res) => {
+    try {
+    const { nom, prenom, email, motDePasse } = req.body;
+
+     const existinguser = await user.findOne({ email });
+    if (existinguser) {
+      return res.status(400).json({ message: "Cet email est déjà utilisé par un utilisateur." });
+    }
+
+     const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(motDePasse, salt);
+
+    const nouveauuser = new user({
+      nom,
+      prenom,
+      email,
+      motDePasse: hashedPassword 
+    });
+
+     await nouveauuser.save(); 
+      res.status(201).json({ message: "Créateur inscrit avec succès !" });
+
+   }  catch (error) {
+  
+    res.status(500).json({ message: "Erreur lors de l'inscription", erreur: error.message });
+  }
+};
+
+
+// inscription admin
+
+
+exports.admin = async (req, res) => {
+    try {
+    const { nom, prenom, email, motDePasse } = req.body;
+
+     const existingadmin = await admin.findOne({ email });
+    if (existingadmin) {
+      return res.status(400).json({ message: "Cet email est déjà utilisé par un admin." });
+    }
+
+     const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(motDePasse, salt);
+
+    const nouveauadmin = new admin({
+      nom,
+      prenom,
+      email,
+      motDePasse: hashedPassword 
+    });
+
+     await nouveauadmin.save(); 
+      res.status(201).json({ message: "Créateur inscrit avec succès !" });
+
+   }  catch (error) {
+  
+    res.status(500).json({ message: "Erreur lors de l'inscription", erreur: error.message });
+  }
+};
