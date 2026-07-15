@@ -47,11 +47,7 @@ const adminSchema = new mongoose.Schema ({
       type: String,
       enum: ['Célibataire', 'En couple', 'Marié(e)', 'Non précisé'], // Restreint les choix possibles
       default: 'Non précisé'
-    },
-
-    timestamps: true 
-
-
+    }
 
 },
  { timestamps: true }

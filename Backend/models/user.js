@@ -47,11 +47,7 @@ const userSchema = new mongoose.Schema ({
       role: {
        type: String,
        default: "user",
-     },
-
-    timestamps: true 
-
-
+     }
 
 },
  { timestamps: true }
